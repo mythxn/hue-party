@@ -74,7 +74,7 @@ final class Calibrator: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate,
         output.setSampleBufferDelegate(self, queue: DispatchQueue(label: "hueparty.mic"))
         capture.addOutput(output)
 
-        let spotify = SpotifyAudio { [self] buffer in
+        let spotify = SystemAudio { [self] buffer in
             let start = buffer.presentationTimeStamp.seconds
             lock.withLock { delivery.append(hostTime() - buffer.duration.seconds - start) }
             append(buffer, start: start, fromMic: false)

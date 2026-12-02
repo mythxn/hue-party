@@ -21,8 +21,9 @@ extension CMSampleBuffer {
     }
 }
 
-/// Spotify's own sound, straight from the Mac, whatever speakers it ends up on. Nothing is stored.
-final class SpotifyAudio: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
+/// Everything the Mac is playing (Spotify, YouTube in a browser, any app), whatever speakers it ends up on.
+/// Hue Party's own sound is left out. Nothing is stored.
+final class SystemAudio: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
     private var stream: SCStream?
     private let queue = DispatchQueue(label: "hueparty.audio")
     private let onBuffer: (CMSampleBuffer) -> Void
@@ -40,17 +41,16 @@ final class SpotifyAudio: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
         } catch {
             throw PartyError("Allow Hue Party under System Settings › Privacy & Security › Screen & System Audio Recording, then reopen the app.")
         }
-        guard let display = content.displays.first,
-              let spotify = content.applications.first(where: { $0.bundleIdentifier == "com.spotify.client" })
-        else { throw PartyError("Open Spotify on this Mac first.") }
+        guard let display = content.displays.first else { throw PartyError("No display found to capture sound from.") }
         let config = SCStreamConfiguration()
         config.capturesAudio = true
         config.sampleRate = 48000
         config.channelCount = 1
+        config.excludesCurrentProcessAudio = true
         config.width = 2                  // the picture is never used
         config.height = 2
         config.minimumFrameInterval = CMTime(value: 1, timescale: 1)
-        let filter = SCContentFilter(display: display, including: [spotify], exceptingWindows: [])
+        let filter = SCContentFilter(display: display, excludingApplications: [], exceptingWindows: [])
         let stream = SCStream(filter: filter, configuration: config, delegate: self)
         try stream.addStreamOutput(self, type: .audio, sampleHandlerQueue: queue)
         try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)

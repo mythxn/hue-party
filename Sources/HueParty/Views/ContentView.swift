@@ -34,7 +34,7 @@ extension Mode {
         case .solid: "One steady look."
         case .lava: "Colours bubble and fade."
         case .dusk: "A slow night-time drift."
-        case .music: "Swells with the bass in Spotify."
+        case .music: "Swells with the bass of whatever the Mac is playing."
         }
     }
 }
@@ -248,7 +248,7 @@ struct PartyView: View {
                           symbol: "waveform.badge.mic", style: .outline) {
                     if model.tuning { model.stop() } else { model.autoTune() }
                 }
-                Text("Play something in Spotify on this Mac first. It takes about a minute and a half, and flashes the lights red. Nothing is recorded or saved.")
+                Text("Play something on this Mac first (Spotify, YouTube, anything). It takes about a minute and a half, and flashes the lights red. Nothing is recorded or saved.")
                     .type(.footnote).foregroundStyle(Ink.g400)
             }
         }

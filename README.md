@@ -1,6 +1,6 @@
 # Hue Party 🎉
 
-A cute little Mac app for Philips Hue lights: lava lamps, slow dusk drifts and music sync with Spotify.
+A cute little Mac app for Philips Hue lights: lava lamps, slow dusk drifts and music sync.
 
 ## What it does
 
@@ -9,7 +9,7 @@ A cute little Mac app for Philips Hue lights: lava lamps, slow dusk drifts and m
 | **Solid** | One steady look in the colours you pick |
 | **Lava** | Each light bubbles between colours and fades on its own rhythm |
 | **Dusk** | A very slow night-time drift that never switches a light off |
-| **Music** | Swells with the bass of whatever Spotify is playing on this Mac, even through Bluetooth speakers |
+| **Music** | Swells with the bass of whatever this Mac is playing (Spotify, YouTube, any app), even through Bluetooth speakers |
 
 - Colour sets (Ruby, Dusk, Night light, Molten, Speakeasy, Cyberpunk, Twilight), your own colour, or the
   current Spotify album cover.
@@ -38,7 +38,7 @@ macOS asks the first time each is needed.
 | Permission | Why |
 |---|---|
 | Local Network | Talking to the bridge |
-| Screen & System Audio Recording | Hearing Spotify's sound for Music mode. Only Spotify's audio is captured; the picture is ignored |
+| Screen & System Audio Recording | Hearing the Mac's sound for Music mode. Only audio is captured; the picture is ignored |
 | Automation (Spotify) | The album cover address, for the "Album art" colours |
 | Microphone and Camera | Auto-tune only |
 

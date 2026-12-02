@@ -223,7 +223,7 @@ final class AppModel {
         var rng = SystemRandomNumberGenerator()
         var due: [String: Date] = [:]
         var seen = -1, tick = 0, dancer = 0, glower = 0
-        var audio: SpotifyAudio?
+        var audio: SystemAudio?
         var feed = BassFeed()
         var artwork: Task<Void, Never>?
         var playingMode: Mode?
@@ -238,9 +238,9 @@ final class AppModel {
                 audio = nil
                 if mode == .music {
                     feed = BassFeed()
-                    let capture = SpotifyAudio(onBuffer: { [feed] in feed.add($0) }, onStop: { [weak self] error in
+                    let capture = SystemAudio(onBuffer: { [feed] in feed.add($0) }, onStop: { [weak self] error in
                         Task { @MainActor in
-                            self?.message = "Lost Spotify's sound: \(error.localizedDescription)"
+                            self?.message = "Lost the Mac's sound: \(error.localizedDescription)"
                             self?.stop()
                         }
                     })
